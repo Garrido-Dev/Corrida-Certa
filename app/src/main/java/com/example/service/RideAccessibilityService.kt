@@ -1,10 +1,12 @@
 package com.example.service
 
 import android.accessibilityservice.AccessibilityService
+import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import java.lang.ref.WeakReference
 import com.example.data.HistoryRepository
 import com.example.data.SettingsRepository
 import com.example.engine.RideAnalyzer
@@ -33,6 +35,25 @@ class RideAccessibilityService : AccessibilityService() {
         private const val THROTTLE_WINDOW_MS = 220L
         private const val DEDUP_WINDOW_MS = 15_000L
         private const val MAX_COLLECTED_NODES = 1500
+
+        @Volatile
+        private var activeInstance: WeakReference<RideAccessibilityService>? = null
+
+        /**
+         * Desliga o serviço de acessibilidade e o card flutuante com 1 toque ("Modo Banco"),
+         * evitando que apps financeiros (como Nubank) bloqueiem a abertura por leitor ativo.
+         */
+        fun pauseForBankMode(context: Context): Boolean {
+            OverlayService.stop(context)
+            RideMonitorState.clearDetectedRide()
+            MonitoringNotificationHelper.cancelMonitoringNotification(context)
+
+            val instance = activeInstance?.get() ?: return false
+            instance.disableSelf()
+            activeInstance = null
+            RideMonitorState.setServiceConnected(false)
+            return true
+        }
     }
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -56,6 +77,7 @@ class RideAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        activeInstance = WeakReference(this)
         RideMonitorState.setServiceConnected(true)
         MonitoringNotificationHelper.showMonitoringNotification(applicationContext)
 
@@ -276,6 +298,9 @@ class RideAccessibilityService : AccessibilityService() {
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
+        if (activeInstance?.get() === this) {
+            activeInstance = null
+        }
         RideMonitorState.setServiceConnected(false)
         MonitoringNotificationHelper.cancelMonitoringNotification(applicationContext)
         return super.onUnbind(intent)
@@ -283,6 +308,9 @@ class RideAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         super.onDestroy()
+        if (activeInstance?.get() === this) {
+            activeInstance = null
+        }
         RideMonitorState.setServiceConnected(false)
         MonitoringNotificationHelper.cancelMonitoringNotification(applicationContext)
         serviceScope.cancel()

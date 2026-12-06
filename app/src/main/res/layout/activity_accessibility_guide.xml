@@ -208,11 +208,30 @@
                     android:text="@string/action_open_android_accessibility" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuideAppInfo"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/action_open_app_info_restricted"
+                    app:icon="@drawable/ic_security" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuideBankMode"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/action_pause_bank_mode"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_pause_circle" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnOpenDiagnostic"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:text="@string/action_open_diagnostic" />
 
             </LinearLayout>

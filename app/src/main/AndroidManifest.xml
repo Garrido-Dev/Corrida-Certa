@@ -88,6 +88,10 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Exibição de card flutuante em tempo real com análise de corrida para motoristas de aplicativo" />
         </service>
+
+        <receiver
+            android:name=".service.BankModeReceiver"
+            android:exported="false" />
     </application>
 
 </manifest>

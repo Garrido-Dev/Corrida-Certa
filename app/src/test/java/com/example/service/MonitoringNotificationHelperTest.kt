@@ -29,6 +29,8 @@ class MonitoringNotificationHelperTest {
         val channel = manager.getNotificationChannel(MonitoringNotificationHelper.CHANNEL_ID)
         assertNotNull(channel)
         assertEquals(1, shadowManager.allNotifications.size)
+        val notification = shadowManager.allNotifications.first()
+        assertEquals(2, notification.actions.size)
 
         MonitoringNotificationHelper.cancelMonitoringNotification(context)
         assertEquals(0, shadowManager.allNotifications.size)

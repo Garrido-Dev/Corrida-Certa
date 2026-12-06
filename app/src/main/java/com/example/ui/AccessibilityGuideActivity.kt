@@ -17,6 +17,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.R
 import com.example.databinding.ActivityAccessibilityGuideBinding
 import com.example.service.AccessibilityStatusHelper
+import com.example.service.RideAccessibilityService
 import com.example.service.RideMonitorState
 import kotlinx.coroutines.launch
 
@@ -45,6 +46,22 @@ class AccessibilityGuideActivity : AppCompatActivity() {
         }
         binding.btnOpenAndroidAccessibility.setOnClickListener {
             openSystemAccessibilitySettings()
+        }
+        binding.btnGuideAppInfo.setOnClickListener {
+            try {
+                startActivity(AccessibilityStatusHelper.createAppDetailsSettingsIntent(this))
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(this, R.string.error_open_app_settings, Toast.LENGTH_SHORT).show()
+            }
+        }
+        binding.btnGuideBankMode.setOnClickListener {
+            val paused = RideAccessibilityService.pauseForBankMode(this)
+            refreshStatusCard()
+            if (paused) {
+                Toast.makeText(this, R.string.msg_bank_mode_paused, Toast.LENGTH_LONG).show()
+            } else {
+                openSystemAccessibilitySettings()
+            }
         }
         binding.btnOpenDiagnostic.setOnClickListener {
             startActivity(DiagnosticActivity.createIntent(this))
@@ -98,9 +115,11 @@ class AccessibilityGuideActivity : AppCompatActivity() {
         if (isActive) {
             binding.tvGuideStatusTitle.setText(R.string.accessibility_status_active)
             binding.tvGuideStatusDesc.setText(R.string.accessibility_status_active_desc)
+            binding.btnGuideBankMode.visibility = android.view.View.VISIBLE
         } else {
             binding.tvGuideStatusTitle.setText(R.string.accessibility_status_inactive)
             binding.tvGuideStatusDesc.setText(R.string.accessibility_status_inactive_desc)
+            binding.btnGuideBankMode.visibility = android.view.View.GONE
         }
     }
 

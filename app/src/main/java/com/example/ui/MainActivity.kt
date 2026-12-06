@@ -34,7 +34,9 @@ import com.example.service.DetectedRideAnalysis
 import com.example.service.MonitoringNotificationHelper
 import com.example.service.OverlayPermissionHelper
 import com.example.service.OverlayService
+import com.example.service.RideAccessibilityService
 import com.example.service.RideMonitorState
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
@@ -121,6 +123,7 @@ class MainActivity : AppCompatActivity() {
         updateAccessibilityStatus()
         updateOverlayPermissionStatus()
         updateNotificationBanner()
+        updatePermissionsWizard()
     }
 
     private fun checkFirstLaunchOnboarding() {
@@ -172,6 +175,12 @@ class MainActivity : AppCompatActivity() {
                 notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
+        binding.btnFixNextPermission.setOnClickListener {
+            launchNextMissingPermission()
+        }
+        binding.btnOpenInteractiveWizard.setOnClickListener {
+            startActivity(OnboardingActivity.createIntent(this, launchMainOnFinish = false))
+        }
         binding.btnEditVehicleCosts.setOnClickListener {
             startActivity(SettingsActivity.createIntent(this, SettingsSection.VEHICLE_COSTS))
         }
@@ -180,6 +189,9 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnOpenAccessibilityGuide.setOnClickListener {
             startActivity(AccessibilityGuideActivity.createIntent(this))
+        }
+        binding.btnToggleBankMode.setOnClickListener {
+            handleBankModeOrActivateClick()
         }
         binding.btnOpenHistory.setOnClickListener {
             startActivity(HistoryActivity.createIntent(this, HistoryTab.LIST))
@@ -220,6 +232,47 @@ class MainActivity : AppCompatActivity() {
             )
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, R.string.error_open_overlay_settings, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun launchNextMissingPermission() {
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                !MonitoringNotificationHelper.hasNotificationPermission(this) -> {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            !OverlayPermissionHelper.hasOverlayPermission(this) -> {
+                requestOverlayPermission()
+            }
+            !AccessibilityStatusHelper.isServiceEnabled(this) -> {
+                startActivity(AccessibilityGuideActivity.createIntent(this))
+            }
+        }
+    }
+
+    private fun handleBankModeOrActivateClick() {
+        if (AccessibilityStatusHelper.isServiceEnabled(this)) {
+            val pausedDirectly = RideAccessibilityService.pauseForBankMode(this)
+            updateAccessibilityStatus()
+            updatePermissionsWizard()
+            if (pausedDirectly) {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.dialog_bank_mode_title)
+                    .setMessage(R.string.dialog_bank_mode_message)
+                    .setPositiveButton(R.string.dialog_ok_got_it, null)
+                    .show()
+            } else {
+                Toast.makeText(this, R.string.msg_bank_mode_open_settings, Toast.LENGTH_LONG).show()
+                runCatching {
+                    startActivity(AccessibilityStatusHelper.createAccessibilitySettingsIntent())
+                }
+            }
+        } else {
+            runCatching {
+                startActivity(AccessibilityStatusHelper.createAccessibilitySettingsIntent())
+            }.onFailure {
+                Toast.makeText(this, R.string.error_open_accessibility_settings, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -345,9 +398,13 @@ class MainActivity : AppCompatActivity() {
         binding.tvMainAccessibilityStatus.setText(
             if (isActive) R.string.accessibility_status_active else R.string.accessibility_status_inactive
         )
+        binding.btnToggleBankMode.setText(
+            if (isActive) R.string.action_pause_bank_mode else R.string.action_activate_accessibility_short
+        )
         if (isActive && MonitoringNotificationHelper.hasNotificationPermission(this)) {
             MonitoringNotificationHelper.showMonitoringNotification(this)
         }
+        updatePermissionsWizard()
     }
 
     private fun updateNotificationBanner() {
@@ -358,6 +415,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             View.GONE
         }
+        updatePermissionsWizard()
     }
 
     private fun updateOverlayPermissionStatus() {
@@ -368,6 +426,31 @@ class MainActivity : AppCompatActivity() {
         binding.tvMainOverlayStatus.setTextColor(accentColor)
         binding.tvMainOverlayStatus.setText(
             if (granted) R.string.overlay_status_granted else R.string.overlay_status_denied
+        )
+        updatePermissionsWizard()
+    }
+
+    private fun updatePermissionsWizard() {
+        val grantedCount = AccessibilityStatusHelper.grantedPermissionsCount(this)
+        if (grantedCount >= 3) {
+            binding.cardPermissionsWizard.visibility = View.GONE
+            return
+        }
+        binding.cardPermissionsWizard.visibility = View.VISIBLE
+        binding.tvPermissionsWizardTitle.text = getString(
+            R.string.permissions_wizard_title_format,
+            grantedCount
+        )
+        binding.progressPermissionsWizard.progress = grantedCount
+        binding.tvPermissionsWizardDesc.setText(
+            when {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    !MonitoringNotificationHelper.hasNotificationPermission(this) ->
+                    R.string.permissions_wizard_desc_notif
+                !OverlayPermissionHelper.hasOverlayPermission(this) ->
+                    R.string.permissions_wizard_desc_overlay
+                else -> R.string.permissions_wizard_desc_accessibility
+            }
         )
     }
 

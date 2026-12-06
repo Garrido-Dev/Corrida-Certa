@@ -190,32 +190,49 @@
     <string name="action_onboarding_back">Anterior</string>
     <string name="action_onboarding_next">Próximo</string>
     <string name="action_onboarding_finish">Começar a usar</string>
+    <string name="action_onboarding_finish_ready">Tudo pronto • Usar app</string>
     <string name="onboarding_step_indicator_format">Passo %1$d de 3</string>
+    <string name="onboarding_permissions_count_format">%1$d de 3 permissões liberadas</string>
 
     <string name="onboarding_step1_title">Decida em segundos se a corrida vale a pena</string>
-    <string name="onboarding_step1_desc">O Corrida Certa analisa ofertas da Uber, 99 e inDrive em tempo real considerando seu custo real por km e suas metas pessoais.</string>
+    <string name="onboarding_step1_desc">Toque nos botões abaixo para simular o semáforo que aparecerá sobre Uber, 99 e inDrive:</string>
+    <string name="onboarding_preview_chip_good">🟢 Boa (R$ 30)</string>
+    <string name="onboarding_preview_chip_medium">🟡 Avaliar (R$ 18)</string>
+    <string name="onboarding_preview_chip_bad">🔴 Prejuízo (R$ 9)</string>
+    <string name="onboarding_preview_good_metrics">R$ 3,00/km • R$ 72/h • Lucro R$ 20,60</string>
+    <string name="onboarding_preview_medium_metrics">R$ 1,80/km • R$ 45/h • Lucro R$ 8,60</string>
+    <string name="onboarding_preview_bad_metrics">R$ 0,90/km • Prejuízo estimado -R$ 1,40</string>
     <string name="onboarding_step1_bullet_1">Semáforo automático: Verde (Aceitar), Amarelo (Avaliar) e Vermelho (Recusar).</string>
     <string name="onboarding_step1_bullet_2">Cálculo real com combustível, consumo, manutenção e depreciação do veículo.</string>
     <string name="onboarding_step1_bullet_3">Privacidade total: tudo é processado localmente, sem envio para servidores externos.</string>
 
-    <string name="onboarding_step2_title">Ative a leitura automática (Acessibilidade)</string>
-    <string name="onboarding_step2_desc">Permite ler apenas o valor, distância e duração exibidos no card da corrida nos apps Uber, 99 e inDrive.</string>
-    <string name="onboarding_step2_status_ok">Leitura automática já está ativa</string>
+    <string name="onboarding_step2_title">Ative o leitor automático (Acessibilidade)</string>
+    <string name="onboarding_step2_desc">Último passo: libere o leitor apenas para Uber, 99 e inDrive e teste na prática.</string>
+    <string name="onboarding_step2_status_ok">Leitura automática ativa! Tudo pronto</string>
     <string name="onboarding_step2_status_pending">Ativação pendente nas configurações</string>
-    <string name="onboarding_step2_steps">Toque em "Abrir Acessibilidade" → "Apps instalados" → selecione "Corrida Certa • Leitor de Corridas" e ative a chave.</string>
+    <string name="onboarding_step2_steps">1. Toque em "Abrir Acessibilidade" → "Apps instalados"\n2. Escolha "Corrida Certa • Leitor de Corridas"\n3. Ligue a chave principal e confirme.</string>
+    <string name="onboarding_step2_restricted_title">Apareceu "Configuração restrita" bloqueada?</string>
+    <string name="onboarding_step2_restricted_desc">No Android 13+, APKs fora da Play Store exigem 1 toque extra: abra Info do app → toque nos 3 pontinhos (⋮) no topo → "Permitir configurações restritas".</string>
+    <string name="action_open_app_info_restricted">Desbloquear (Info do app)</string>
+    <string name="onboarding_bank_mode_tip">Usa Nubank ou outro banco? Antes de abrir o banco, toque em "Modo Banco (Pausar)" na notificação ou na tela inicial para desligar o leitor sem precisar desinstalar.</string>
 
-    <string name="onboarding_step3_title">Ative o Card Flutuante (Overlay)</string>
-    <string name="onboarding_step3_desc">Exibe o semáforo com R$/km, R$/hora e lucro estimado diretamente por cima do app de corrida.</string>
-    <string name="onboarding_step3_status_ok">Permissão de sobreposição concedida</string>
+    <string name="onboarding_step3_title">Libere o Card Flutuante e Notificações</string>
+    <string name="onboarding_step3_desc">Duas permissões rápidas em 2 toques para o card aparecer por cima dos apps de corrida.</string>
+    <string name="onboarding_step3_status_ok">Card flutuante liberado! Você já pode testar</string>
     <string name="onboarding_step3_status_pending">Permissão de sobreposição pendente</string>
-    <string name="onboarding_step3_notification_hint">No Android 13+, ative também as notificações para manter o indicador de serviço ativo.</string>
-    <string name="action_allow_notifications">Permitir notificações</string>
+    <string name="onboarding_notif_status_ok">Notificações liberadas</string>
+    <string name="onboarding_notif_status_pending">Notificação de status pendente (opcional no Android 13+)</string>
+    <string name="onboarding_step3_notification_hint">Passo A • Notificações: mantém o atalho rápido do Modo Banco e indicador ativo.</string>
+    <string name="onboarding_step3_overlay_hint">Passo B • Sobrepor a outros apps: na tela que abrir, localize "Corrida Certa" e ative a chave.</string>
+    <string name="action_allow_notifications">1. Liberar notificações</string>
+    <string name="action_test_overlay_onboarding">Testar card flutuante agora</string>
 
     <string name="monitoring_notification_channel_name">Monitoramento ativo</string>
     <string name="monitoring_notification_channel_desc">Indica que o leitor de ofertas do Corrida Certa está ativo em segundo plano.</string>
     <string name="monitoring_notification_title">Corrida Certa • Monitoramento ativo</string>
     <string name="monitoring_notification_text">Aguardando ofertas na Uber, 99 e inDrive. Dados 100% locais.</string>
     <string name="monitoring_notification_action_history">Histórico</string>
+    <string name="monitoring_notification_action_bank_mode">Modo Banco</string>
 
     <string name="notification_banner_title">Notificação de status desativada</string>
     <string name="notification_banner_desc">Ative a permissão para ver o indicador persistente quando o monitoramento estiver ligado.</string>
@@ -325,4 +342,22 @@
     <string name="diagnostic_meta_none">Não identificado</string>
     <string name="diagnostic_yes">Sim</string>
     <string name="diagnostic_no">Não</string>
+
+    <!-- v1.2.2: Modo Banco (Nubank) e Assistente Interativo de Permissões -->
+    <string name="action_pause_bank_mode">Modo Banco (Pausar)</string>
+    <string name="action_activate_accessibility_short">Ativar leitor</string>
+    <string name="msg_bank_mode_paused">Modo Banco ativado: leitor e card flutuante desligados. Tente abrir seu banco agora.</string>
+    <string name="msg_bank_mode_open_settings">Desative "Corrida Certa" nas configurações para abrir seu banco.</string>
+    <string name="dialog_bank_mode_title">Modo Banco ativado</string>
+    <string name="dialog_bank_mode_message">O leitor de Acessibilidade e o card flutuante foram desligados sem desinstalar o app.\n\n1. Abra agora o Nubank ou o app do seu banco.\n2. Quando voltar a dirigir, toque em "Ativar leitor".\n\nObs.: se o Nubank continuar bloqueando mesmo com o leitor pausado, o bloqueio vem da política antifraude do próprio banco contra apps com Acessibilidade instalados fora da Play Store.</string>
+    <string name="dialog_ok_got_it">Entendi</string>
+    <string name="action_reactivate_accessibility">Abrir Acessibilidade p/ reativar</string>
+
+    <string name="permissions_wizard_title_format">Configuração guiada • %1$d de 3 prontas</string>
+    <string name="permissions_wizard_desc_notif">Passo 1: libere as notificações em 1 toque para ver o status e pausar no Modo Banco.</string>
+    <string name="permissions_wizard_desc_overlay">Passo 2: libere "Sobrepor a outros apps" para exibir o semáforo sobre Uber/99/inDrive.</string>
+    <string name="permissions_wizard_desc_accessibility">Último passo: ative a Acessibilidade do Corrida Certa para ler ofertas automaticamente.</string>
+    <string name="action_fix_next_permission">Liberar agora</string>
+    <string name="action_open_interactive_wizard">Abrir guia passo a passo</string>
+    <string name="error_open_app_settings">Não foi possível abrir os detalhes do aplicativo.</string>
 </resources>

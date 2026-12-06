@@ -2,6 +2,16 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo seguindo o formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o padrão [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.2.2] - 2026-12-06
+
+### Adicionado
+- **Modo Banco (Pausar leitura com 1 toque)**: nova ação **Modo Banco** na notificação persistente (`BankModeReceiver`), na tela inicial e no Guia de Acessibilidade que desliga imediatamente o `RideAccessibilityService` (`disableSelf()`) e o card flutuante antes de abrir o Nubank ou outros aplicativos bancários, sem precisar desinstalar o app.
+- **Onboarding e Assistente de Permissões interativo**:
+  - **Passo 1**: simulação clicável do semáforo (Boa / Avaliar / Prejuízo) direto na tela de boas-vindas.
+  - **Passo 2**: permissões rápidas de **Notificações** e **Sobreposição** com contador ao vivo (`X de 3 liberadas`), feedback tátil ao concluir e botão para **testar o card flutuante ao vivo** antes de avançar.
+  - **Passo 3**: botão direto **Desbloquear (Info do app)** para liberar *"Permitir configurações restritas"* no Android 13+, além de passo a passo da Acessibilidade e orientação do Modo Banco.
+  - **Tela inicial (`MainActivity`)**: cartão dinâmico de **Configuração guiada** enquanto faltar alguma permissão, resolvendo a próxima etapa pendente em 1 toque.
+
 ## [1.2.1] - 2026-11-16
 
 ### Corrigido

@@ -77,6 +77,16 @@ object MonitoringNotificationHelper {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val bankModeIntent = Intent(context, BankModeReceiver::class.java).apply {
+            action = BankModeReceiver.ACTION_PAUSE_FOR_BANK
+        }
+        val bankModePendingIntent = PendingIntent.getBroadcast(
+            context,
+            103,
+            bankModeIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_route)
             .setContentTitle(context.getString(R.string.monitoring_notification_title))
@@ -91,6 +101,11 @@ object MonitoringNotificationHelper {
                 R.drawable.ic_history,
                 context.getString(R.string.monitoring_notification_action_history),
                 historyPendingIntent
+            )
+            .addAction(
+                R.drawable.ic_pause_circle,
+                context.getString(R.string.monitoring_notification_action_bank_mode),
+                bankModePendingIntent
             )
             .build()
 
